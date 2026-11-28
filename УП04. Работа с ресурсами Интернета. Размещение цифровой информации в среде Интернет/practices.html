@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Список практик — УП 04</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<input type="checkbox" id="aurora" hidden>
+<div class="bg-aurora"></div>
+<div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div><div class="sparkle s4">✧</div>
+<div class="bubbles"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
+<div class="grass"></div>
+
+<div class="page-wrap">
+<div class="browser">
+    <div class="win-top">
+        <span>📁 Список практических работ — УП 04</span>
+        <label for="aurora" class="theme-btn">🌙 Aurora / ☀️ Day</label>
+    </div>
+    <div class="addr-bar">
+        <span>⬅️ ➡️ 🔄</span>
+        <div class="addr-input">https://github.io</div>
+        <span>🔍</span>
+    </div>
+    <div class="tabs">
+        <a href="index.html">🏠 Главная</a>
+        <a href="practices.html" class="active">📁 Список практик</a>
+        <a href="gallery.html">🖼️ Галерея (15+)</a>
+    </div>
+
+    <div class="grid">
+        <div>
+            <div class="card" style="text-align:center">
+                <div class="avatar"><img src="images/avatar.png" alt="Аватар"></div>
+                <div style="font-weight:bold;color:#0277bd">Анна :3</div>
+                <div><span class="badge">● ONLINE</span><span class="badge">AERO</span></div>
+            </div>
+            <div class="card" style="font-size:.85rem">
+                <div class="card-title">📋 Навигация</div>
+                <a href="index.html" class="btn" style="width:100%;text-align:center;margin:0">← На главную</a>
+            </div>
+        </div>
+
+        <div>
+            <div class="logo-title">практические работы</div>
+           <div class="card">
+    <div class="card-title">📂 Выполненные практические работы по УП 04:</div>
+    <a href="practice.html?id=1" class="prac-link">1. Работа с устройствами и программным обеспечением компьютерной системы (29.09)</a>
+    <a href="practice.html?id=2" class="prac-link">2. Работа в текстовом процессоре (03.10)</a>
+    <a href="practice.html?id=3" class="prac-link">3. Работа в редакторе электронных таблиц. Часть 1 (20.10)</a>
+    <a href="practice.html?id=4" class="prac-link">4. Работа в редакторе электронных таблиц. Часть 2 — Power Pivot (26.10)</a>
+    <a href="practice.html?id=5" class="prac-link">5. Работа в программе подготовки и просмотра презентаций (27.10)</a>
+    <a href="practice.html?id=6" class="prac-link">6. Работа с мультимедийными приложениями (03.11)</a>
+</div>
+
+        </div>
+
+        <div>
+            <div class="clock-box">
+                <div class="clock-time" id="clk"></div>
+                <div class="clock-date" id="dt"></div>
+            </div>
+            <div class="card" style="font-size:.8rem">
+                <div class="card-title">💡 Подсказка</div>
+                <p>Нажмите на любую из 10 практик, чтобы открыть описание и скачать отчет из папки <code>docs/</code>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+function u(){const n=new Date();document.getElementById('clk').textContent=n.toLocaleTimeString('ru-RU');document.getElementById('dt').textContent=n.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}
+u();setInterval(u,1000);
+document.onmousemove=e=>{if(Math.random()>.35)return;let d=document.createElement('div');d.className='cb';let s=Math.random()*12+6;d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX}px;top:${e.clientY}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)};
+document.onclick=e=>{let r=document.createElement('div');r.className='wr';r.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;document.body.appendChild(r);setTimeout(()=>r.remove(),800)};
+</script>
+</body>
+</html>

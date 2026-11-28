@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Практическая работа — УП 04</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<input type="checkbox" id="aurora" hidden>
+<div class="bg-aurora"></div>
+<div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div><div class="sparkle s4">✧</div>
+<div class="bubbles"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
+<div class="grass"></div>
+
+<div class="page-wrap">
+<div class="browser">
+    <div class="win-top">
+        <span id="win-t">📄 Практическая работа — УП 04</span>
+        <label for="aurora" class="theme-btn">🌙 Aurora / ☀️ Day</label>
+    </div>
+    <div class="addr-bar">
+        <span>⬅️ ➡️ 🔄</span>
+        <div class="addr-input" id="addr">https://github.io</div>
+        <span>🔍</span>
+    </div>
+    <div class="tabs">
+        <a href="index.html">🏠 Главная</a>
+        <a href="practices.html" class="active">📁 Список практик</a>
+        <a href="gallery.html">🖼️ Галерея (15+)</a>
+    </div>
+
+    <div class="grid">
+        <div>
+            <div class="card" style="text-align:center">
+                <div class="avatar"><img src="images/avatar.png" alt="Аватар"></div>
+                <div style="font-weight:bold;color:#0277bd">Анна :3</div>
+                <div><span class="badge">● ONLINE</span><span class="badge">AERO</span></div>
+            </div>
+            <div class="card">
+                <a href="practices.html" class="btn" style="width:100%;text-align:center;margin:0">← К списку практик</a>
+            </div>
+        </div>
+
+        <div>
+            <div class="logo-title" id="p-num">практическая работа №1</div>
+            <div class="card">
+                <div class="card-title" id="p-title">📌 Тема работы</div>
+                <p style="margin-bottom:8px"><b>Суть задания:</b> <span id="p-task"></span></p>
+                <p style="margin-bottom:12px"><b>Результат выполнения:</b> <span id="p-res"></span></p>
+                <a id="p-file" href="docs/otchet_1.docx" class="btn" download>📥 Скачать отчет</a>
+            </div>
+        </div>
+
+        <div>
+            <div class="clock-box">
+                <div class="clock-time" id="clk"></div>
+                <div class="clock-date" id="dt"></div>
+            </div>
+            <div class="card" style="font-size:.8rem">
+                <div class="card-title">📎 Файл отчета</div>
+                <p>Отчет загружается из папки <code>docs/</code>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+const data = {
+    1: {t:"Работа с устройствами компьютерной системы", task:"Изучение аппаратной конфигурации компьютера и периферийных устройств.", res:"Составлена спецификация комплектующих и оформлен отчет.", f:"docs/otchet_1.docx"},
+    2: {t:"Настройка ОС и работа с файловыми системами", task:"Изучение параметров операционных систем, типов файловых систем и файловых менеджеров.", res:"Выполнена настройка окружения и протестированы инструменты управления файлами.", f:"docs/otchet_2.docx"},
+    3: {t:"Ведение отчетной и технической документации", task:"Изучение стандартов оформления технической и отчетной документации.", res:"Подготовлен комплект документов по ГОСТ и презентация по теме.", f:"docs/otchet_3.docx"},
+    4: {t:"Инструментальные средства аналитических расчетов (ч. 1)", task:"Освоение программных инструментов для проведения математических и аналитических расчетов.", res:"Выполнены расчетные задачи и построены сводные показатели.", f:"docs/otchet_4.docx"},
+    5: {t:"Работа с устройствами и ПО компьютерной системы", task:"Проверка совместимости аппаратного и программного обеспечения компьютерной системы.", res:"Проведена диагностика ПО и оформлен отчет о проделанной работе.", f:"docs/otchet_5.docx"},
+    6: {t:"Аналитические расчеты и обработка данных (ч. 2)", task:"Углубленное применение формул и функций для анализа массивов данных.", res:"Проведен анализ данных и сформированы итоговые таблицы.", f:"docs/otchet_6.docx"},
+    7: {t:"Работа в текстовом процессоре", task:"Освоение расширенного форматирования, стилей, таблиц и оглавлений в текстовом редакторе.", res:"Сверстан и оформлен многостраничный документ по заданным требованиям.", f:"docs/otchet_7.docx"},
+    8: {t:"Работа в редакторе электронных таблиц. Часть 1", task:"Работа с формулами, логическими функциями, фильтрацией и диаграммами в табличном процессоре.", res:"Создана таблица с автоматическими расчетами и визуализацией графиков.", f:"docs/otchet_8.xlsx"},
+    9: {t:"Работа в редакторе электронных таблиц. Часть 2 (Power Pivot)", task:"Освоение надстройки Power Pivot для построения моделей данных и связей между таблицами.", res:"Создана модель данных и построена сводная аналитическая таблица.", f:"docs/otchet_9.xlsx"},
+    10: {t:"Подготовка презентаций и мультимедийные приложения", task:"Разработка структуры слайдов, настройка анимации, переходов и работа с мультимедийными файлами.", res:"Подготовлена мультимедийная презентация и обработаны медиаматериалы.", f:"docs/otchet_10.pptx"}
+};
+const id = new URLSearchParams(location.search).get('id') || 1;
+const item = data[id] || data[1];
+document.getElementById('p-num').textContent = 'практическая работа №' + id;
+document.getElementById('win-t').textContent = '📄 Практическая работа №' + id + ' — УП 04';
+document.getElementById('addr').textContent = 'https://github.io?id=' + id;
+document.getElementById('p-title').textContent = '📌 Тема: ' + item.t;
+document.getElementById('p-task').textContent = item.task;
+document.getElementById('p-res').textContent = item.res;
+document.getElementById('p-file').href = item.f;
+
+function u(){const n=new Date();document.getElementById('clk').textContent=n.toLocaleTimeString('ru-RU');document.getElementById('dt').textContent=n.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}
+u();setInterval(u,1000);
+document.onmousemove=e=>{if(Math.random()>.35)return;let d=document.createElement('div');d.className='cb';let s=Math.random()*12+6;d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX}px;top:${e.clientY}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)};
+document.onclick=e=>{let r=document.createElement('div');r.className='wr';r.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;document.body.appendChild(r);setTimeout(()=>r.remove(),800)};
+</script>
+</body>
+</html>

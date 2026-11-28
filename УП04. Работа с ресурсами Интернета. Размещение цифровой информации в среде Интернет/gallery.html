@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Галерея результатов — УП 04</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<input type="checkbox" id="aurora" hidden>
+<div class="bg-aurora"></div>
+<div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div><div class="sparkle s4">✧</div>
+<div class="bubbles"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
+<div class="grass"></div>
+
+<div class="page-wrap">
+<div class="browser">
+    <div class="win-top">
+        <span>🖼️ Галерея результатов (20 скриншотов) — УП 04</span>
+        <label for="aurora" class="theme-btn">🌙 Aurora / ☀️ Day</label>
+    </div>
+    <div class="addr-bar">
+        <span>⬅️ ➡️ 🔄</span>
+        <div class="addr-input">https://github.io</div>
+        <span>🔍</span>
+    </div>
+    <div class="tabs">
+        <a href="index.html">🏠 Главная</a>
+        <a href="practices.html">📁 Список практик</a>
+        <a href="gallery.html" class="active">🖼️ Галерея (20)</a>
+    </div>
+
+    <div style="padding:14px">
+        <div class="logo-title">галерея результатов</div>
+        <div class="card">
+            <div class="card-title">📸 Скриншоты выполненных практических работ (по 2 на каждую из 10 работ)</div>
+           <div class="gal-grid">
+    <!-- Практика 1 -->
+    <div class="gal-item"><a href="images/1.png" target="_blank"><img src="images/1.png" alt="1"></a><p><b>Практика №1 (1/2):</b> Устройства ПК</p></div>
+    <div class="gal-item"><a href="images/2.png" target="_blank"><img src="images/2.png" alt="2"></a><p><b>Практика №1 (2/2):</b> Программное обеспечение</p></div>
+    <!-- Практика 2 -->
+    <div class="gal-item"><a href="images/3.png" target="_blank"><img src="images/3.png" alt="3"></a><p><b>Практика №2 (1/3):</b> Текстовый процессор</p></div>
+    <div class="gal-item"><a href="images/4.png" target="_blank"><img src="images/4.png" alt="4"></a><p><b>Практика №2 (2/3):</b> Форматирование таблиц</p></div>
+    <div class="gal-item"><a href="images/5.png" target="_blank"><img src="images/5.png" alt="5"></a><p><b>Практика №2 (3/3):</b> Оглавление документа</p></div>
+    <!-- Практика 3 -->
+    <div class="gal-item"><a href="images/6.png" target="_blank"><img src="images/6.png" alt="6"></a><p><b>Практика №3 (1/3):</b> Таблицы (Часть 1)</p></div>
+    <div class="gal-item"><a href="images/7.png" target="_blank"><img src="images/7.png" alt="7"></a><p><b>Практика №3 (2/3):</b> Формулы и расчеты</p></div>
+    <div class="gal-item"><a href="images/8.png" target="_blank"><img src="images/8.png" alt="8"></a><p><b>Практика №3 (3/3):</b> Диаграммы</p></div>
+    <!-- Практика 4 -->
+    <div class="gal-item"><a href="images/9.png" target="_blank"><img src="images/9.png" alt="9"></a><p><b>Практика №4 (1/3):</b> Power Pivot</p></div>
+    <div class="gal-item"><a href="images/10.png" target="_blank"><img src="images/10.png" alt="10"></a><p><b>Практика №4 (2/3):</b> Связи таблиц</p></div>
+    <div class="gal-item"><a href="images/11.png" target="_blank"><img src="images/11.png" alt="11"></a><p><b>Практика №4 (3/3):</b> Сводный анализ</p></div>
+    <!-- Практика 5 -->
+    <div class="gal-item"><a href="images/12.png" target="_blank"><img src="images/12.png" alt="12"></a><p><b>Практика №5 (1/2):</b> Презентация</p></div>
+    <div class="gal-item"><a href="images/13.png" target="_blank"><img src="images/13.png" alt="13"></a><p><b>Практика №5 (2/2):</b> Настройка анимации</p></div>
+    <!-- Практика 6 -->
+    <div class="gal-item"><a href="images/14.png" target="_blank"><img src="images/14.png" alt="14"></a><p><b>Практика №6 (1/2):</b> Мультимедиа</p></div>
+    <div class="gal-item"><a href="images/15.png" target="_blank"><img src="images/15.png" alt="15"></a><p><b>Практика №6 (2/2):</b> Монтаж и обработка</p></div>
+</div>
+
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+document.onmousemove=e=>{if(Math.random()>.35)return;let d=document.createElement('div');d.className='cb';let s=Math.random()*12+6;d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX}px;top:${e.clientY}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)};
+document.onclick=e=>{let r=document.createElement('div');r.className='wr';r.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;document.body.appendChild(r);setTimeout(()=>r.remove(),800)};
+</script>
+</body>
+</html>
